@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=TourManagement;encrypt=true;trustServerCertificate=true
+    username: sa
+    password: 9CEf3ac3
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+jwt:
+  secret: yc2VjcmV0S2V5Rm9ySldUQXV0aGVudGljYXRpb25FeGFtcGxl
+  expiration: 86400000 # 24 hours in ms
+logging:
+  file:
+    name: logs/app.log
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+server:
+  port: 8089
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: mappings

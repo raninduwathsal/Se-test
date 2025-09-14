@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Component-specific log files -->
+    <appender name="ADMIN_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>logs/admin.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %msg%n</pattern>
+        </encoder>
+    </appender>
+    <appender name="SUPPORT_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>logs/support.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %msg%n</pattern>
+        </encoder>
+    </appender>
+    <appender name="FINANCE_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>logs/finance.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %msg%n</pattern>
+        </encoder>
+    </appender>
+    <appender name="USER_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>logs/user.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %msg%n</pattern>
+        </encoder>
+    </appender>
+    <appender name="TOUR_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>logs/tour.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %msg%n</pattern>
+        </encoder>
+    </appender>
+    <appender name="MARKETING_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>logs/marketing.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="com.tourmanagement.service.AdminService" level="INFO" additivity="false">
+        <appender-ref ref="ADMIN_FILE"/>
+    </logger>
+    <logger name="com.tourmanagement.service.SupportService" level="INFO" additivity="false">
+        <appender-ref ref="SUPPORT_FILE"/>
+    </logger>
+    <logger name="com.tourmanagement.service.FinanceService" level="INFO" additivity="false">
+        <appender-ref ref="FINANCE_FILE"/>
+    </logger>
+    <logger name="com.tourmanagement.service.UserService" level="INFO" additivity="false">
+        <appender-ref ref="USER_FILE"/>
+    </logger>
+    <logger name="com.tourmanagement.service.TourManagerService" level="INFO" additivity="false">
+        <appender-ref ref="TOUR_FILE"/>
+    </logger>
+    <logger name="com.tourmanagement.service.MarketingService" level="INFO" additivity="false">
+        <appender-ref ref="MARKETING_FILE"/>
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>
